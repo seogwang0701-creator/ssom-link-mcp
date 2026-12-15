@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.seogwang0701-creator/ssom-link",
+  "title": "SSOM Link",
+  "description": "Track links, read click analytics, and manage bio pages from any AI assistant.",
+  "version": "0.2.0",
+  "websiteUrl": "https://link.ssom.co.kr/?lang=en&utm_source=mcp-registry&utm_medium=registry&utm_campaign=dec_global_100",
+  "repository": {
+    "url": "https://github.com/seogwang0701-creator/ssom-link-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://link.ssom.co.kr/mcp"
+    }
+  ]
+}
