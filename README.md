@@ -5,7 +5,7 @@ Connect Claude, ChatGPT, Cursor, Codex, or Gemini to [SSOM Link](https://link.ss
 
 - **Remote MCP endpoint:** `https://link.ssom.co.kr/mcp` (Streamable HTTP, OAuth 2.1)
 - **No install, no npm package, no API SDK.** Add one URL.
-- **Free plan:** 100 active tracking links, 5,000 tracked clicks per month, ad-free redirects (no interstitial, no monetized short-link page), 7-day analytics window.
+- **Free plan:** 100 stored tracking links, 1,000 tracked clicks per month, ad-free redirects (no interstitial, no monetized short-link page), 7-day analytics window. Over MCP the free plan can call `get_data_range` only; the other 22 tools need Starter or higher.
 - **Try before signing up:** <https://link.ssom.co.kr/demo>
 
 ---
@@ -89,30 +89,33 @@ Authorization: Bearer <MCP_TOKEN>
 
 ## What the agent can do
 
-23 tools, each returning server-computed numbers (no estimates).
+23 tools, each returning server-computed numbers (no estimates). "Plan" is the lowest plan that can call the tool over MCP.
 
-| Tool | What it does |
-| --- | --- |
-| `create_tracking_link` | Create a tracking short link; UTM parameters are merged from channel/medium |
-| `bulk_create` | Create one tracking link per channel for a campaign (up to 6 channels) |
-| `list_links` | List your links with clicks, unique visitors, and today's clicks |
-| `toggle_link` | Activate or deactivate a link (inactive links answer 410 and record no hits) |
-| `get_qr_svg` | Return a QR code for a short link as SVG text |
-| `get_analytics_summary` | Totals, today, unique, device/channel mix, daily trend, top 5 links |
-| `get_link_analytics` | Per-link detail: daily, hour of day, device, OS, browser, referrer domain |
-| `channel_breakdown` | Clicks and unique visitors by channel with period-over-period change |
-| `compare_periods` | This period vs the previous one, per channel and per link |
-| `top_performers` | Ranked links for a period with previous-period deltas |
-| `write_report` | Markdown client-ready report: summary → channel table → top links → next actions |
-| `export_csv` | Raw aggregates as CSV (`by day`, `by link`, `by channel`) — paid plans |
-| `get_data_range` | Earliest/latest day with data, plus the retention limit for your plan |
-| `list_groups` / `get_group_stats` | Custom link groups (per platform or project) and their stats — Starter plan and up |
-| `list_bio_pages` | Bio pages with slug, public URL, publish state, block count |
-| `get_bio_page` | One bio page: settings and every block with its public state and clicks |
-| `update_bio_page` | Update title, bio (max 280 chars), theme, design preset, visibility |
-| `add_bio_block` / `update_bio_block` | Add or edit link, SNS, text, image, divider, spacer, collection blocks |
-| `delete_bio_block` / `reorder_bio_blocks` | Archive or delete a block, or save a new block order |
-| `get_bio_stats` | Page views, per-block clicks, CTR, and referrer summary for a bio page |
+| Tool | What it does | Plan |
+| --- | --- | --- |
+| `create_tracking_link` | Create a tracking short link; UTM parameters are filled from channel and placement | Starter |
+| `bulk_create` | Create one tracking link per channel for a campaign (1 to 6 channels) | Starter |
+| `list_links` | List your links with clicks, unique visitors and today's clicks | Starter |
+| `toggle_link` | Turn a link on or off; with no `active` value it flips the current state (inactive links answer 410) | Starter |
+| `get_qr_svg` | Return a QR code for a short link as SVG text | Starter |
+| `get_analytics_summary` | Totals, today, unique visitors, device and channel mix, daily trend, top links (7 or 30 days) | Starter |
+| `get_link_analytics` | One link in detail: destination URL, daily, hour of day, device, OS, browser, referrer domain, recent clicks (7 or 30 days) | Starter |
+| `compare_periods` | This period against the previous one (7 or 30 days), for one link or all links, per channel | Starter |
+| `channel_breakdown` | Clicks and unique visitors by channel with change from the previous period (1 to 90 days) | Starter |
+| `top_performers` | Ranked links for a period with previous-period change (1 to 90 days) | Starter |
+| `write_report` | Markdown report: summary, channel table, top links, next actions (1 to 90 days) | Starter |
+| `export_csv` | Raw aggregates as CSV, by day, link or channel (1 to 90 days) | Plus |
+| `get_data_range` | Earliest and latest day with data, plus your plan's retention limit | Free |
+| `list_groups` | Your link groups (per platform or project) with link count, clicks and unique visitors | Starter |
+| `get_group_stats` | Clicks and unique visitors for one link group (1 to 365 days) | Starter |
+| `list_bio_pages` | Bio pages with slug, public URL, publish state and block count | Starter |
+| `get_bio_page` | One bio page: settings and every block with its public state and clicks | Starter |
+| `update_bio_page` | Update title, bio (max 280 characters), theme, design preset and visibility | Starter |
+| `add_bio_block` | Add a link, SNS, text, image, divider, spacer or collection block; supports a fixed number and a sold-out badge | Starter |
+| `update_bio_block` | Edit fields of one existing block | Starter |
+| `delete_bio_block` | Delete a block permanently (there is no archive or undo) | Starter |
+| `reorder_bio_blocks` | Save a new block order | Starter |
+| `get_bio_stats` | Page views, per-block clicks, CTR and referrer summary for a bio page (1 to 365 days) | Starter |
 
 Tool schemas are also available live:
 
@@ -124,7 +127,7 @@ curl -s https://link.ssom.co.kr/mcp \
   -H "Authorization: Bearer <MCP_TOKEN>"
 ```
 
-> Tool titles and descriptions are currently written in Korean; the JSON schemas, field names, and responses are language-neutral (`snake_case` fields, ISO dates, numeric values).
+> Tool titles and descriptions are in English. The JSON schemas, field names and responses are language-neutral (`snake_case` fields, ISO dates, numeric values).
 
 ---
 
@@ -141,13 +144,17 @@ curl -s https://link.ssom.co.kr/mcp \
 
 ## Free plan and limits
 
-| | Free | Starter and up |
-| --- | --- | --- |
-| Active tracking links | 100 | 300+ |
-| Tracked clicks | 5,000 / month | Higher limits |
-| Analytics window | Last 7 days | Longer retention |
-| CSV export, link groups | — | ✓ |
-| Ads on the redirect page | None — redirects are plain 301/302, no interstitial | None |
+| | Free | Starter | Plus | Pro |
+| --- | --- | --- | --- | --- |
+| Tracking links | 100 stored | 300 new / month | 1,500 new / month | 5,000 new / month |
+| Tracked clicks | 1,000 / month | 25,000 / month | 100,000 / month | 500,000 / month |
+| Analytics retention | 7 days | 30 days | 90 days | 365 days |
+| MCP tools | `get_data_range` only | All except `export_csv` | All 23 | All 23 |
+| Link groups | — | ✓ | ✓ | ✓ |
+| CSV export | — | — | ✓ | ✓ |
+| Ads on the redirect page | None (plain 301/302, no interstitial) | None | None | None |
+
+Current prices: <https://link.ssom.co.kr/pricing?lang=en>
 
 Sign up: <https://link.ssom.co.kr/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=dec_global_100>
 Demo without an account: <https://link.ssom.co.kr/demo>
