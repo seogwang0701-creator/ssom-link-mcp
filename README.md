@@ -1,5 +1,7 @@
 # SSOM Link MCP Server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/seogwang0701-creator-ssom-link-mcp-w3x7zd?v=25df26dba65932a72c889a39e0247144)](https://m8ven.ai/mcp/seogwang0701-creator-ssom-link-mcp-w3x7zd?s=readme)
+
 **Link tracking, bio pages, and click analytics inside your AI assistant.**
 Connect Claude, ChatGPT, Cursor, Codex, or Gemini to [SSOM Link](https://link.ssom.co.kr/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=dec_global_100) over the Model Context Protocol and create tracking links, read click analytics, and build bio pages by asking in plain language.
 
